@@ -271,7 +271,7 @@ export default function App() {
   const exportDiplomaReport = () => {
     if (!analysisResult?.metrics || !optimizationResult) return;
     const reportData = {
-      project: 'OptiMetrics AI - Adaptive Image Optimization System',
+      project: 'OptiMetrics - Adaptive Image Optimization System',
       methodology: 'Multi-criteria decision synthesis based on Shannon Entropy, ITU-T P.910 SI, Immerkaer/Donoho Noise Variance',
       timestamp: new Date().toISOString(),
       user: currentUser ? currentUser.username : 'Guest',

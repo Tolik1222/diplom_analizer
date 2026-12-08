@@ -99,6 +99,23 @@ export default function ComparisonSlider({ originalUrl, optimizedUrl, meta, opti
         )}
       </div>
 
+      {/* Notice when native research codec binaries are unavailable */}
+      {optimization?.codec_notice && (
+        <div
+          style={{
+            padding: '0.65rem 0.9rem',
+            borderRadius: '0.55rem',
+            background: 'rgba(245, 158, 11, 0.12)',
+            border: '1px solid rgba(245, 158, 11, 0.35)',
+            color: '#fcd34d',
+            fontSize: '0.82rem',
+            lineHeight: 1.45,
+          }}
+        >
+          <strong>Режим кодування:</strong> {optimization.codec_notice}
+        </div>
+      )}
+
       {/* Split Slider Container */}
       <div
         ref={containerRef}

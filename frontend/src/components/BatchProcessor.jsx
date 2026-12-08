@@ -112,7 +112,7 @@ export default function BatchProcessor({ apiBase, onInspectSingle, isScientific 
   const exportBatchJson = () => {
     if (!summary || batchItems.length === 0) return;
     const reportData = {
-      project: 'OptiMetrics AI - Batch Processing Scientific Report',
+      project: 'OptiMetrics - Batch Processing Scientific Report',
       timestamp: new Date().toISOString(),
       batch_summary: summary,
       processed_images: batchItems.map((item) => ({

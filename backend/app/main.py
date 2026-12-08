@@ -66,7 +66,7 @@ def get_current_user_optional(authorization: Optional[str] = Header(None)) -> Op
 @app.get("/")
 async def root():
     return {
-        "service": "OptiMetrics AI — Adaptive Image Optimization API",
+        "service": "OptiMetrics — Adaptive Image Optimization API",
         "status": "running",
         "docs": "/docs",
         "health": "/api/health",

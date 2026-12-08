@@ -134,6 +134,8 @@ def execute_optimization(
     chroma = _normalize_chroma(strategy.get("chroma_subsampling", "4:2:0"))
     raw_quality = strategy.get("recommended_quality", 84)
 
+    codec_implementation = "standard"
+    codec_notice = None
     if target_format in RESEARCH_CODECS:
         pcc = float(raw_quality)
         if target_format == "BPG":
@@ -155,6 +157,8 @@ def execute_optimization(
         quality = codec_info["pcc"]
         chroma = codec_info["chroma"]
         is_lossless = codec_info["lossless"]
+        codec_implementation = codec_info.get("implementation", "custom_python")
+        codec_notice = codec_info.get("notice")
         compressed_rgb_np = recon_rgb
         preview_b64 = base64.b64encode(preview_bytes).decode("utf-8")
         download_b64 = base64.b64encode(compressed_bytes).decode("utf-8")
@@ -215,6 +219,8 @@ def execute_optimization(
         "saved_percent": saved_percent,
         "psnr_db": round(psnr_score, 2),
         "ssim": round(ssim_score, 4),
+        "codec_implementation": codec_implementation,
+        "codec_notice": codec_notice,
         "data_url": data_url,
         "download_data_url": download_data_url,
     }

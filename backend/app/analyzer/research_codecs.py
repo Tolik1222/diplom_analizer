@@ -414,6 +414,7 @@ def encode_research_codec(
     cb_d, cr_d = _chroma_down(cb, cr, chroma if not lossless else "4:4:4")
     used_chroma = "4:4:4" if lossless else chroma
 
+    used_binary = False
     if codec == "AGU":
         codec_id = CODEC_AGU
         bin_y = _encode_plane_with_agu_bin(y, pcc) if not lossless else None
@@ -423,6 +424,7 @@ def encode_research_codec(
             y_b, y_r = bin_y
             cb_b, cb_r = bin_cb
             cr_b, cr_r = bin_cr
+            used_binary = True
         else:
             y_b, y_r = _encode_plane_dct(y, pcc, 32, lossless)
             cb_b, cb_r = _encode_plane_dct(cb_d, pcc, 32, lossless)
@@ -438,6 +440,7 @@ def encode_research_codec(
             y_b, y_r = bin_y
             cb_b, cb_r = bin_cb
             cr_b, cr_r = bin_cr
+            used_binary = True
         else:
             y_b, y_r = _adct_encode_plane(y, pcc, lossless)
             cb_b, cb_r = _adct_encode_plane(cb_d, pcc, lossless)
@@ -456,12 +459,21 @@ def encode_research_codec(
     recon = _from_ycbcr(y_r, cb_u, cr_u, h, w)
     payload = y_b + cb_b + cr_b
     bitstream = _wrap_container(codec_id, w, h, CHROMA_IDS[used_chroma], lossless, pcc, payload)
+    notice = None
+    if not used_binary:
+        notice = (
+            f"Нативні бінарні файли кодека {codec} недоступні на сервері — "
+            f"використовується власна Python-реалізація (SciPy/NumPy)."
+        )
     info = {
         "codec": codec,
         "pcc": pcc,
         "chroma": used_chroma,
         "lossless": lossless,
         "bitstream_bytes": len(bitstream),
+        "implementation": "native_binary" if used_binary else "custom_python",
+        "binary_available": used_binary,
+        "notice": notice,
     }
     return bitstream, recon, info
 
